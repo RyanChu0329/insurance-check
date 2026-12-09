@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>正哥｜家庭保障缺口自我檢測</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #F7F8F6; color: #2D3748; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .morandi-green { background-color: #6B8E78; }
+    .morandi-text { color: #52735E; }
+    .coral-orange { background-color: #E07A5F; }
+    .coral-text { color: #D16042; }
+    input[type="number"] { transition: all 0.2s; }
+    input[type="number"]:focus { border-color: #6B8E78; outline: none; box-shadow: 0 0 0 3px rgba(107, 142, 120, 0.2); }
+  </style>
+</head>
+<body class="pb-12">
+  <div class="max-w-md mx-auto bg-white min-h-screen shadow-sm border-x border-gray-100">
+    <!-- Header -->
+    <div class="morandi-green text-white p-6 rounded-b-3xl shadow-sm">
+      <p class="text-xs tracking-widest opacity-90 mb-1">上勤理財｜收費制財務顧問</p>
+      <h1 class="text-2xl font-bold">家庭保障缺口自我檢測</h1>
+      <p class="text-sm opacity-90 mt-2">不看複雜條款，用 6 個生活數字算出你真正的風險缺口。</p>
+    </div>
+
+    <div class="p-5 space-y-6">
+      <!-- Step 1: 生活現況與期待 -->
+      <section class="bg-[#F9FAF8] p-4 rounded-2xl border border-gray-200/80 space-y-4">
+        <h2 class="font-bold text-lg morandi-text flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full morandi-green text-white text-xs flex items-center justify-center">1</span>
+          你的生活與風險期待
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-600 mb-1">個人年收入（萬元）</label>
+            <input type="number" id="income" value="120" class="w-full p-2.5 border rounded-xl bg-white text-right font-semibold" oninput="calculate()">
+          </div>
+          <div>
+            <label class="block text-xs text-gray-600 mb-1">目前年繳總保費（萬元）</label>
+            <input type="number" id="currentPremium" value="8" step="0.5" class="w-full p-2.5 border rounded-xl bg-white text-right font-semibold" oninput="calculate()">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-600 mb-1">家庭每月固定開銷（萬）</label>
+            <input type="number" id="monthlyExpense" value="6" step="0.5" class="w-full p-2.5 border rounded-xl bg-white text-right font-semibold" oninput="calculate()">
+          </div>
+          <div>
+            <label class="block text-xs text-gray-600 mb-1">家庭責任預留（年）</label>
+            <input type="number" id="supportYears" value="10" class="w-full p-2.5 border rounded-xl bg-white text-right font-semibold" oninput="calculate()">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-gray-600 mb-1">若無法工作，每月基本生活＋看護需求（萬元）</label>
+          <input type="number" id="disabilityNeed" value="5" step="0.5" class="w-full p-2.5 border rounded-xl bg-white text-right font-semibold" oninput="calculate()">
+        </div>
+
+        <div>
+          <label class="block text-xs text-gray-600 mb-1">住院與重大疾病治療品質期待</label>
+          <select id="medicalLevel" class="w-full p-2.5 border rounded-xl bg-white font-medium text-sm" onchange="calculate()">
+            <option value="high">單人房＋安心使用自費標靶與微創醫材（建議雜費30萬）</option>
+            <option value="basic">雙人房＋部分自費補貼即可（建議雜費15萬）</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Step 2: 現有保單已備數字 -->
+      <section class="bg-[#F9FAF8] p-4 rounded-2xl border border-gray-200/80 space-y-4">
+        <h2 class="font-bold text-lg morandi-text flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full morandi-green text-white text-xs flex items-center justify-center">2</span>
+          對照保單整理，填入已備額度
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-600 mb-1">壽險＋意外身故（萬）</label>
+            <input type="number" id="hasLife" value="300" class="w-full p-2.5 border rounded-xl bg-white text-right font-semibold" oninput="calculate()">
+          </div>
+          <div>
+            <label class="block text-xs text-gray-600 mb-1">失能/長照月扶助（萬）</label>
+            <input type="number" id="hasDisability" value="2" step="0.5" class="w-full p-2.5 border rounded-xl bg-white text-right font-semibold" oninput="calculate()">
+          </div>
+          <div>
+            <label class="block text-xs text-gray-600 mb-1">實支實付雜費總額（萬）</label>
+            <input type="number" id="hasMedical" value="15" class="w-full p-2.5 border rounded-xl bg-white text-right font-semibold" oninput="calculate()">
+          </div>
+          <div>
+            <label class="block text-xs text-gray-600 mb-1">重大傷病/癌症一次金（萬）</label>
+            <input type="number" id="hasCritical" value="50" class="w-full p-2.5 border rounded-xl bg-white text-right font-semibold" oninput="calculate()">
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: 視覺化診斷結果 -->
+      <section class="bg-white p-5 rounded-2xl border-2 border-[#6B8E78]/30 shadow-sm space-y-5">
+        <div class="flex justify-between items-center border-b pb-3">
+          <h2 class="font-bold text-lg text-gray-800">你的保障缺口分析報告</h2>
+          <span id="budgetBadge" class="text-xs px-2.5 py-1 rounded-full font-semibold"></span>
+        </div>
+
+        <div id="resultsContainer" class="space-y-5"></div>
+
+        <!-- 顧問總結提示 -->
+        <div id="advisorTip" class="p-3.5 rounded-xl bg-[#FDF6F4] border border-[#E07A5F]/30 text-sm text-gray-700 leading-relaxed"></div>
+      </section>
+
+      <!-- CTA -->
+      <div class="text-center pt-2">
+        <p class="text-xs text-gray-500 mb-3">不知道保單整理表怎麼看？或發現缺口很大但預算有限？</p>
+        <button onclick="window.print()" class="w-full py-3.5 rounded-xl morandi-green text-white font-bold shadow-md hover:opacity-95 transition">
+          儲存／列印檢測結果，與正哥預約保單健檢
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const income = parseFloat(document.getElementById('income').value) || 0;
+      const currentPremium = parseFloat(document.getElementById('currentPremium').value) || 0;
+      const monthlyExpense = parseFloat(document.getElementById('monthlyExpense').value) || 0;
+      const supportYears = parseFloat(document.getElementById('supportYears').value) || 0;
+      const disabilityNeed = parseFloat(document.getElementById('disabilityNeed').value) || 0;
+      const medicalLevel = document.getElementById('medicalLevel').value;
+
+      const hasLife = parseFloat(document.getElementById('hasLife').value) || 0;
+      const hasDisability = parseFloat(document.getElementById('hasDisability').value) || 0;
+      const hasMedical = parseFloat(document.getElementById('hasMedical').value) || 0;
+      const hasCritical = parseFloat(document.getElementById('hasCritical').value) || 0;
+
+      // 應備額度計算
+      const needLife = monthlyExpense * 12 * supportYears;
+      const needDisability = disabilityNeed;
+      const needMedical = medicalLevel === 'high' ? 30 : 15;
+      const needCritical = Math.round(income * 1.5);
+
+      const items = [
+        { title: '家庭責任（壽險＋意外）', need: needLife, has: hasLife, unit: '萬' },
+        { title: '收入中斷（失能/長照月扶助）', need: needDisability, has: hasDisability, unit: '萬/月' },
+        { title: '醫療品質（實支實付雜費）', need: needMedical, has: hasMedical, unit: '萬' },
+        { title: '重病休養（重大傷病一次金）', need: needCritical, has: hasCritical, unit: '萬' }
+      ];
+
+      let html = '';
+      let gapCount = 0;
+
+      items.forEach(item => {
+        const gap = Math.max(0, item.need - item.has);
+        if (gap > 0) gapCount++;
+        const pct = item.need > 0 ? Math.min(100, Math.round((item.has / item.need) * 100)) : 100;
+        const isSafe = gap === 0;
+
+        html += `
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-semibold text-gray-700">${item.title}</span>
+              <span class="font-bold ${isSafe ? 'morandi-text' : 'coral-text'}">
+                ${isSafe ? '已達標 ✓' : `缺口 ${gap.toLocaleString()} ${item.unit}`}
+              </span>
+            </div>
+            <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+              <div class="h-3 rounded-full transition-all duration-300 ${isSafe ? 'morandi-green' : 'coral-orange'}" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex justify-between text-xs text-gray-500 mt-1">
+              <span>已備：${item.has.toLocaleString()} ${item.unit}</span>
+              <span>應備：${item.need.toLocaleString()} ${item.unit} (${pct}%)</span>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('resultsContainer').innerHTML = html;
+
+      // 保費佔比檢核
+      const ratio = income > 0 ? ((currentPremium / income) * 100).toFixed(1) : 0;
+      const badge = document.getElementById('budgetBadge');
+      if (ratio <= 10) {
+        badge.className = 'text-xs px-2.5 py-1 rounded-full font-semibold bg-[#E8F0EB] morandi-text';
+        badge.innerText = `保費佔年收 ${ratio}% (健康)`;
+      } else {
+        badge.className = 'text-xs px-2.5 py-1 rounded-full font-semibold bg-[#FBECE8] coral-text';
+        badge.innerText = `保費佔年收 ${ratio}% (偏高)`;
+      }
+
+      // 顧問動態建議
+      const tip = document.getElementById('advisorTip');
+      if (gapCount > 0 && ratio > 10) {
+        tip.innerHTML = `<strong>正哥診斷提醒：</strong>你目前有 <strong>${gapCount} 項保障缺口</strong>，但保費已超過年收入 10% 的建議上限。這通常是「買了太多高保費終身險，卻擠壓到真正需要的保障額度」，建議透過保單結構調整來釋放預算！`;
+      } else if (gapCount > 0) {
+        tip.innerHTML = `<strong>正哥診斷提醒：</strong>你的保費支出控制得很好（未超過年收 10%），目前有 <strong>${gapCount} 項風險缺口</strong>，非常適合用高槓桿的「定期險」精準補強，花小錢就能把安全網補齊。`;
+      } else {
+        tip.innerHTML = `<strong>正哥診斷提醒：</strong>恭喜！你目前的保障額度已完全覆蓋家庭與醫療風險。建議每 2 年或人生階段改變（買房、生子）時再回來重新檢視即可。`;
+      }
+    }
+
+    calculate();
+  </script>
+</body>
+</html>
